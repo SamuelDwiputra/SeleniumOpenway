@@ -33,7 +33,7 @@ public class BaseTest {
         signInPage.setPasswordField("Test123*");
         accountPage= signInPage.clickLoginButton();
         basePage.waitForLoading( driver);
-        accountPage.clickHomeButton();
+
     }
 
     @AfterClass

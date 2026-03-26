@@ -36,6 +36,7 @@ public class SC_001 extends BaseTest {
 //    }
     @Test
     public void addNewItemToCartFromItemPage() {
+        accountPage.clickHomeButton();
         //now in home page
         basePage.waitForLoading(driver);
         //get name and cart count before adding to cart

@@ -1,7 +1,9 @@
 package com.periplus.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -19,9 +21,13 @@ public class ProductPage extends BasePage {
     public String getBookNameFromProductPage() {
         return find( bookName ).getText();
     }
-    public String getBookQuantityFromProductPage() {
+    public String getBookQuantityStringFromProductPage() {
         return find( bookQuantity ).getAttribute("value");
     }
+    public WebElement getBookQuantityWebElement() {
+        return find( bookQuantity );
+    }
+
     public void  clickAddToCartButton() {
         click( addToCartButton );
     }
@@ -31,7 +37,33 @@ public class ProductPage extends BasePage {
         return new CartPage();
     }
 
-
+// ini keubah value ke 0 tapi ttp ke add to cart, no show alert
+//    public void setQuantity(WebDriver driver, WebElement element, String attName, String attValue) {
+//        JavascriptExecutor js = (JavascriptExecutor) driver;
+//        js.executeScript(
+//                "arguments[0].setAttribute(arguments[1], arguments[2]);",
+//                element,
+//                attName,
+//                attValue
+//        );
+//    }
+//this malah show alert maximum was reached?? 
+//    public void setQuantity(){
+////        set(bookQuantity,"0");
+//      //  getBookQuantityWebElement().sendKeys("0");
+//    }
+public void setQuantity(WebDriver driver, String qty){
+            WebElement input = find(bookQuantity);
+            JavascriptExecutor js = (JavascriptExecutor) driver;
+            js.executeScript(
+            "arguments[0].value = arguments[1]; $(arguments[0]).change();", input, qty);
+        }
+    public int checkMinimumQty(){
+        return convertToInteger(find( bookQuantity ).getAttribute("data-min"));
+    }
+    public int checkMaximumQty(){
+        return convertToInteger(find( bookQuantity ).getAttribute("data-max"));
+    }
 
     public void waitForModal(WebDriver driver){
         new WebDriverWait(driver, Duration.ofSeconds(10)).until(
